@@ -126,10 +126,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .split-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px 48px; }
 .split-heading p:not(.kicker) { margin-top: 0; margin-bottom: 2px; max-width: 403px; }
 
-.system-section { background: radial-gradient(ellipse at 50% 35%, #15243745, transparent 70%); }
+.system-section {
+  padding-block-end: clamp(18px, 2vw, 28px);
+  background: radial-gradient(ellipse at 50% 35%, #15243745, transparent 70%);
+}
 .diagram-timeline {
   --pin-top: 94px;
-  --scroll-distance: clamp(380px, 65svh, 650px);
+  --scroll-distance: clamp(210px, 22svh, 260px);
 }
 .diagram-stage { display: grid; gap: clamp(18px, 2.4vw, 32px); }
 .diagram-timeline[data-pinned]::after { content: ''; display: block; height: var(--scroll-distance); }
@@ -331,7 +334,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .diagram-skip { margin-left: auto; flex: 0 0 auto; min-height: 36px; }
 .diagram-skip:hover { color: var(--amber); }
 
-.equipment-section { background: #101a27; border-block: 1px solid #253344; }
+.equipment-section {
+  padding-block-start: clamp(28px, 3vw, 40px);
+  background: #101a27;
+  border-block: 1px solid #253344;
+}
 .equipment-grid { margin-top: 31px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .equipment-card { border: 1px solid #344255; background: #131f2f; border-radius: var(--radius); overflow: hidden; }
 .equipment-card img { object-fit: cover; width: 100%; height: auto; aspect-ratio: 1.66; }
@@ -494,7 +501,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   .service-icon svg { width: 18px; height: 18px; }
   .service-grid strong { font-size: 12px; }
   .service-grid small { font-size: 11px; }
-  .diagram-timeline { --scroll-distance: clamp(330px, 65svh, 520px); }
+  .diagram-timeline { --scroll-distance: clamp(170px, 22svh, 210px); }
   .diagram-step-label { padding-inline: 7px; }
   .diagram-step-label svg { width: 17px; height: 17px; }
   .equipment-grid { gap: 11px; }
@@ -532,6 +539,8 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 @media (max-width: 550px) {
   html { scroll-padding-top: 72px; }
   .section { padding-block: 54px; }
+  .system-section { padding-block-end: 18px; }
+  .equipment-section { padding-block-start: 28px; }
   .section-heading p:not(.kicker) { font-size: 14px; }
   .hero-layout { min-height: 610px; }
   .hero-content { padding-bottom: 229px; }
