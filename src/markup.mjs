@@ -15,7 +15,6 @@ const paths = {
   house: '<path d="m3 11 9-8 9 8M5.5 9.5V21h13V9.5M10 21v-6h4v6"/>',
   shield: '<path d="M12 22c5-2 8-5 8-9V5l-8-3-8 3v8c0 4 3 7 8 9Z"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/>',
   tools: '<path d="m14 7 3 3m-5 4 6 6 2-2-6-6M6 3l4 4-3 3-4-4V3Zm5 10 5-5a4 4 0 0 0 5-5l-3 2-2-2a4 4 0 0 0-5 5l-7 7a2 2 0 1 0 3 3l4-4"/>',
-  refresh: '<path d="M20 7v5h-5M4 17v-5h5m-4.5-3a8 8 0 0 1 13-4l2.5 3m-16 8 2.5 3a8 8 0 0 0 13-4"/>',
   play: '<path d="m8 5 12 7-12 7V5Z"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
@@ -83,7 +82,8 @@ function footer(config) {
 
 function wrapper(config, { title, description, path, body, isHome = false, robots = '' }) {
   const canonical = config.siteUrl ? new URL(path, config.siteUrl).href : '';
-  const openImage = config.siteUrl ? new URL('/assets/solar-house.webp', config.siteUrl).href : '/assets/solar-house.webp';
+  const previewImage = isHome ? '/assets/solar-scene-on.webp' : '/assets/solar-house.webp';
+  const openImage = config.siteUrl ? new URL(previewImage, config.siteUrl).href : previewImage;
   return `<!doctype html>
 <html lang="ru">
 <head>
@@ -102,7 +102,7 @@ function wrapper(config, { title, description, path, body, isHome = false, robot
   ${canonical ? `<link rel="canonical" href="${escape(canonical)}"><meta property="og:url" content="${escape(canonical)}">` : ''}
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  ${isHome ? '<link rel="preload" as="image" href="/assets/solar-house.webp" media="(min-width: 701px)"><link rel="preload" as="image" href="/assets/solar-house-mobile.webp" media="(max-width: 700px)">' : ''}
+  ${isHome ? '<link rel="preload" as="image" href="/assets/solar-scene-off.webp">' : ''}
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/app.js"></script>
 </head>
@@ -125,11 +125,11 @@ function wrapper(config, { title, description, path, body, isHome = false, robot
 const kicker = (text) => `<p class="kicker"><span></span>${text}</p>`;
 
 function hero() {
-  return `<section class="hero" aria-labelledby="hero-title">
-    <picture class="hero-picture">
-      <source media="(max-width: 700px)" srcset="/assets/solar-house-mobile.webp">
-      <img src="/assets/solar-house.webp" alt="" width="2050" height="683" fetchpriority="high">
-    </picture>
+  return `<section class="hero" data-hero-light aria-labelledby="hero-title">
+    <div class="hero-picture" aria-hidden="true">
+      <img src="/assets/solar-scene-off.webp" alt="" width="1680" height="672" fetchpriority="high">
+      <img class="hero-picture-lit" src="/assets/solar-scene-on.webp" alt="" width="1680" height="672">
+    </div>
     <div class="shell hero-layout">
       <div class="hero-content">
         <p class="hero-kicker">${icon('sun', 16)} СОЛНЕЧНЫЕ СТАНЦИИ ПОД КЛЮЧ</p>
@@ -151,10 +151,10 @@ function hero() {
 }
 
 const stages = [
-  ['panel', 'Панели', 'Панели вырабатывают энергию', 'Днём солнечные модули преобразуют свет в электричество.'],
-  ['inverter', 'Инвертор', 'Инвертор управляет питанием', 'Преобразует ток для бытовых приборов и направляет свободную энергию на заряд батареи.'],
-  ['battery', 'Аккумулятор', 'Аккумулятор хранит энергию', 'Батарея сохраняет заряд для вечера и отключений сети.'],
-  ['house', 'Дом', 'В доме загорается свет', 'Вечером аккумулятор через инвертор питает свет и подключённые приборы.']
+  ['panel', 'Панели', 'Панели вырабатывают энергию', 'Днём солнечные модули преобразуют свет в электричество.', 'panels.webp', '<span class="device-sunlight"></span>'],
+  ['inverter', 'Инвертор', 'Инвертор преобразует ток', 'Питает бытовые приборы и направляет свободную энергию на заряд батареи.', 'inverter.webp', '<span class="device-output">230 В</span>'],
+  ['battery', 'Аккумулятор', 'Аккумулятор накапливает заряд', 'Сохраняет запас энергии на вечер и на случай отключения сети.', 'battery.webp', '<span class="device-charge"><span class="device-charge-meter"></span><span data-charge>100%</span></span>'],
+  ['house', 'Дом', 'Энергия поступает в дом', 'Вечером аккумулятор через инвертор питает свет и подключённые приборы.', 'solar-scene-on.webp', `<span class="device-light">${icon('bulb', 28)}</span>`]
 ];
 
 function diagram() {
@@ -167,33 +167,31 @@ function diagram() {
         <h2>От солнца до света в доме</h2>
         <p>Днём панели вырабатывают электричество. Часть энергии можно сохранить, чтобы пользоваться ею вечером или при отключении сети.</p>
       </div>
-      <figure class="energy-diagram reveal" data-diagram data-phase="${lastStage}">
-        <div class="diagram-top">
-          <span class="diagram-caption">${icon('zap', 15)} Путь энергии</span>
-          <button type="button" class="replay" data-replay hidden>${icon('refresh', 16)} <span>Повторить анимацию</span></button>
-        </div>
-        <div class="diagram-scene">
-          <div class="scene-frame">
-            <img class="scene-photo" src="/assets/solar-scene-off.webp" width="1680" height="672" loading="lazy" decoding="async" alt="Частный дом из дерева и камня с солнечными панелями на крыше">
-            <img class="scene-photo scene-photo-lit" src="/assets/solar-scene-on.webp" width="1680" height="672" loading="lazy" decoding="async" alt="">
-            <span class="scene-panel-glow" aria-hidden="true"></span>
+      <div class="diagram-timeline" data-diagram-timeline>
+        <figure class="energy-diagram" data-diagram data-phase="${lastStage}">
+          <div class="diagram-top">
+            <span class="diagram-caption">${icon('zap', 15)} Путь энергии</span>
+            <span class="diagram-scroll-hint">${icon('down', 14)} Листайте, чтобы проследить</span>
           </div>
-          <div class="scene-copy" aria-live="polite" aria-atomic="true">
-            <p class="scene-stage-count" aria-hidden="true" data-diagram-count>04 / 04</p>
-            <p class="scene-title" data-diagram-status>${finalTitle}</p>
-            <p class="scene-description" data-diagram-description>${finalDescription}</p>
+          <div class="diagram-circuit" aria-hidden="true">
+            <div class="diagram-line"><i></i><b></b></div>
+            ${stages.map(() => '<span class="circuit-point" data-reached><i></i></span>').join('')}
           </div>
-        </div>
-        <ol class="diagram-flow">
-          ${stages.map(([key, label, title, description], index) => `<li class="diagram-node" data-progress="${index === lastStage ? 'active' : 'complete'}">
-            <button type="button" class="diagram-step" data-title="${escape(title)}" data-description="${escape(description)}" aria-pressed="${index === lastStage}" disabled>
-              <span class="diagram-step-icon">${icon(key, 22)}</span><span>${label}</span>
-            </button>
-            <span class="diagram-step-track" aria-hidden="true"></span>
-          </li>`).join('')}
-        </ol>
-        <figcaption class="diagram-foot">${icon('zap', 16)} При работе от аккумулятора энергия поступает к приборам через инвертор.</figcaption>
-      </figure>
+          <ol class="diagram-flow">
+            ${stages.map(([key, label, title, description, photo, effect], index) => `<li class="diagram-node" data-progress="${index === lastStage ? 'active' : 'complete'}">
+              <button type="button" class="diagram-step" data-title="${escape(title)}" data-description="${escape(description)}" aria-pressed="${index === lastStage}" disabled>
+                <span class="diagram-device" aria-hidden="true"><img src="/assets/${photo}" alt="" loading="lazy" decoding="async">${effect}</span>
+                <span class="diagram-step-label">${icon(key, 21)}<span>${label}</span></span>
+              </button>
+            </li>`).join('')}
+          </ol>
+          <figcaption class="diagram-foot" aria-live="off" aria-atomic="true">
+            <span class="diagram-stage-count" aria-hidden="true" data-diagram-count>04 / 04</span>
+            <div><p class="diagram-title" data-diagram-status>${finalTitle}</p><p class="diagram-description" data-diagram-description>${finalDescription}</p></div>
+            <a class="diagram-skip" href="#equipment">К оборудованию ${icon('down', 15)}</a>
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </section>`;
 }

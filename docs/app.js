@@ -60,76 +60,130 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   });
 }
 
+const hero = document.querySelector('[data-hero-light]');
+if (hero && !reducedMotion.matches) {
+  hero.dataset.lighting = 'dark';
+  const images = [...hero.querySelectorAll('.hero-picture img')];
+  const ready = Promise.allSettled(images.map((image) => image.decode()));
+
+  function turnOnLights() {
+    ready.then(() => {
+      setTimeout(() => { hero.dataset.lighting = 'lit'; }, 900);
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      turnOnLights();
+    }, { threshold: 0.35 });
+    observer.observe(hero);
+  } else {
+    turnOnLights();
+  }
+}
+
 const diagram = document.querySelector('[data-diagram]');
 if (diagram) {
-  const replay = diagram.querySelector('[data-replay]');
-  const scene = diagram.querySelector('.scene-copy');
+  const timeline = document.querySelector('[data-diagram-timeline]');
+  const caption = diagram.querySelector('.diagram-foot');
   const count = diagram.querySelector('[data-diagram-count]');
   const status = diagram.querySelector('[data-diagram-status]');
   const description = diagram.querySelector('[data-diagram-description]');
+  const charge = diagram.querySelector('[data-charge]');
   const steps = [...diagram.querySelectorAll('.diagram-step')];
+  const points = [...diagram.querySelectorAll('.circuit-point')];
   const lastStep = steps.length - 1;
-  const delays = [1300, 1450, 1550];
-  let timer;
-  let observer;
+  const finish = 0.90;
+  const phaseLength = finish / lastStep;
+  const clamp = (value) => Math.min(1, Math.max(0, value));
+  let frame = 0;
+  let scrollRange;
+  let previousProgress;
+  let previousStep;
 
-  function showStep(index) {
+  function render(progress) {
+    if (progress === previousProgress) return;
+    previousProgress = progress;
+    const flow = clamp(progress / finish);
+    const battery = clamp((progress - 2 * phaseLength) / phaseLength);
+    diagram.style.setProperty('--flow', flow);
+    diagram.style.setProperty('--charge', battery);
+    diagram.style.setProperty('--delivery', clamp((progress - finish) / (1 - finish)));
+    diagram.style.setProperty('--reflection', clamp(progress / phaseLength));
+    const percentage = Math.round(battery * 100) + '%';
+    if (charge.textContent !== percentage) charge.textContent = percentage;
+
+    const index = Math.min(lastStep, Math.floor(flow * lastStep + 0.0001));
+    if (index === previousStep) return;
+    previousStep = index;
     diagram.dataset.phase = index;
-    count.textContent = `0${index + 1} / 0${steps.length}`;
+    count.textContent = '0' + (index + 1) + ' / 0' + steps.length;
     status.textContent = steps[index].dataset.title;
     description.textContent = steps[index].dataset.description;
     steps.forEach((step, position) => {
       step.setAttribute('aria-pressed', String(position === index));
       step.parentElement.dataset.progress = position < index ? 'complete' : position === index ? 'active' : 'pending';
+      points[position].toggleAttribute('data-reached', position <= index);
     });
   }
 
-  function stop() {
-    clearTimeout(timer);
-    observer?.disconnect();
-    observer = undefined;
-    delete diagram.dataset.playing;
-    scene.setAttribute('aria-live', 'polite');
+  function updateScroll() {
+    frame = 0;
+    if (!scrollRange) return;
+    const distance = scrollRange.start - timeline.getBoundingClientRect().top;
+    const progress = clamp(distance / scrollRange.distance);
+    render(Math.round(progress * 10000) / 10000);
   }
 
-  function advance(index) {
-    showStep(index);
-    if (index < lastStep) timer = setTimeout(() => advance(index + 1), delays[index]);
-    else stop();
+  function queueScroll() {
+    if (!scrollRange || frame) return;
+    frame = requestAnimationFrame(updateScroll);
   }
 
-  function play() {
-    stop();
-    if (reducedMotion.matches) return;
-    scene.setAttribute('aria-live', 'off');
-    diagram.dataset.playing = '';
-    advance(0);
+  function measure() {
+    const tracking = !reducedMotion.matches;
+    timeline.toggleAttribute('data-scroll', tracking);
+    if (!tracking) {
+      timeline.removeAttribute('data-pinned');
+      scrollRange = undefined;
+      caption.setAttribute('aria-live', 'polite');
+      render(1);
+      return;
+    }
+
+    caption.setAttribute('aria-live', 'off');
+    const minTop = parseFloat(getComputedStyle(timeline).getPropertyValue('--pin-floor'));
+    const verticalSpace = innerHeight - diagram.offsetHeight - minTop;
+    const pinned = verticalSpace >= 10;
+    const pinTop = minTop + Math.max(0, Math.round(verticalSpace / 2));
+    timeline.style.setProperty('--pin-top', pinTop + 'px');
+    timeline.toggleAttribute('data-pinned', pinned);
+    scrollRange = pinned
+      ? { start: pinTop, distance: timeline.offsetHeight - diagram.offsetHeight }
+      : { start: innerHeight * 0.74, distance: Math.max(130, innerHeight * 0.45) };
+    queueScroll();
   }
 
   steps.forEach((step, index) => {
     step.disabled = false;
     step.addEventListener('click', () => {
-      stop();
-      showStep(index);
+      const target = index === lastStep ? 1 : (index + 0.45) * phaseLength;
+      if (scrollRange) {
+        const start = scrollY + timeline.getBoundingClientRect().top - scrollRange.start;
+        window.scrollTo({ top: Math.ceil(start + scrollRange.distance * target), behavior: 'instant' });
+      } else {
+        render(target);
+      }
     });
   });
-  replay.hidden = false;
-  replay.addEventListener('click', play);
-  reducedMotion.addEventListener('change', (event) => {
-    if (event.matches && 'playing' in diagram.dataset) {
-      stop();
-      showStep(lastStep);
-    }
-  });
 
-  if (!reducedMotion.matches && 'IntersectionObserver' in window) {
-    showStep(0);
-    observer = new IntersectionObserver(([entry]) => {
-      if (!observer || !entry.isIntersecting) return;
-      play();
-    }, { threshold: 0.45 });
-    observer.observe(diagram.querySelector('.scene-frame'));
-  }
+  window.addEventListener('scroll', queueScroll, { passive: true });
+  window.addEventListener('resize', measure, { passive: true });
+  reducedMotion.addEventListener('change', measure);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(diagram);
+  measure();
 }
 
 const form = document.querySelector('.request-form');
