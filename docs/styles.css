@@ -128,12 +128,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .system-section { background: radial-gradient(ellipse at 50% 35%, #15243745, transparent 70%); }
 .diagram-timeline {
-  --pin-floor: 89px;
-  --scroll-distance: clamp(530px, 85svh, 790px);
-  margin-top: 32px;
+  --pin-top: 94px;
+  --scroll-distance: clamp(380px, 65svh, 650px);
 }
+.diagram-stage { display: grid; gap: clamp(18px, 2.4vw, 32px); }
 .diagram-timeline[data-pinned]::after { content: ''; display: block; height: var(--scroll-distance); }
-.diagram-timeline[data-pinned] .energy-diagram { position: sticky; top: var(--pin-top, var(--pin-floor)); }
+.diagram-timeline[data-pinned] .diagram-stage { position: sticky; top: var(--pin-top); }
 .energy-diagram {
   --flow: 1;
   --charge: 1;
@@ -308,7 +308,23 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: #ffe2ad;
   box-shadow: 0 0 40px 9px #ffac5c93;
 }
+.device-light::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  opacity: 0;
+  border: 1px solid #ffc791;
+  border-radius: 50%;
+}
+[data-complete] .device-light::after { animation: power-connected .45s cubic-bezier(.23, 1, .32, 1) both; }
+@keyframes power-connected {
+  from { opacity: .8; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.7); }
+}
 .diagram-foot { min-height: 87px; border-top: 1px solid #34445680; background: #101b2a; }
+.diagram-notes { display: grid; flex: 1 1 auto; min-width: 0; }
+.diagram-note { grid-area: 1 / 1; visibility: hidden; }
+.diagram-note[data-current] { visibility: visible; }
 .diagram-stage-count { flex: 0 0 auto; align-self: flex-start; margin-top: 8px; color: var(--amber); font-size: 11px; font-weight: 800; letter-spacing: .1em; }
 .diagram-title { color: var(--text); font-size: clamp(17px, 2.1vw, 25px); font-weight: 800; line-height: 1.2; letter-spacing: -.035em; }
 .diagram-description { margin-top: 4px; color: var(--muted-strong); font-size: 13px; line-height: 1.5; }
@@ -478,7 +494,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   .service-icon svg { width: 18px; height: 18px; }
   .service-grid strong { font-size: 12px; }
   .service-grid small { font-size: 11px; }
-  .diagram-timeline { --pin-floor: 75px; --scroll-distance: clamp(420px, 73svh, 640px); }
+  .diagram-timeline { --scroll-distance: clamp(330px, 65svh, 520px); }
   .diagram-step-label { padding-inline: 7px; }
   .diagram-step-label svg { width: 17px; height: 17px; }
   .equipment-grid { gap: 11px; }
@@ -523,7 +539,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   .service-grid > div, .service-grid > div:first-child { padding: 9px 0; }
   .service-grid > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .service-grid small { margin-top: 2px; }
-  .diagram-timeline { margin-top: 23px; }
+  .diagram-timeline { --pin-top: 72px; }
   .diagram-top, .diagram-foot { padding: 8px 10px; }
   .diagram-top { min-height: 40px; }
   .diagram-caption, .diagram-scroll-hint { gap: 4px; font-size: 10px; }
@@ -544,6 +560,15 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   .field input, .field textarea, .field select { font-size: 16px; }
   .faq-list summary { font-size: 14px; }
   .footer-top { padding-block: 24px; }
+}
+
+@media (max-width: 550px) and (max-height: 650px) {
+  .diagram-stage { gap: 12px; }
+  .diagram-heading h2 { margin-top: 6px; font-size: clamp(23px, 6vw, 29px); }
+  .diagram-heading p:not(.kicker) { margin-top: 7px; font-size: 12px; line-height: 1.45; }
+  .diagram-device { height: 48px; }
+  .diagram-circuit { min-height: 31px; }
+  .diagram-foot { min-height: 98px; }
 }
 
 @media (max-width: 360px) {

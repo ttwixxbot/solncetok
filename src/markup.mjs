@@ -159,38 +159,43 @@ const stages = [
 
 function diagram() {
   const lastStage = stages.length - 1;
-  const [, , finalTitle, finalDescription] = stages[lastStage];
-  return `<section id="system" class="section system-section">
+  return `<section class="section system-section" aria-labelledby="system-title">
     <div class="shell">
-      <div class="section-heading centered reveal">
-        ${kicker('КАК ЭТО РАБОТАЕТ')}
-        <h2>От солнца до света в доме</h2>
-        <p>Днём панели вырабатывают электричество. Часть энергии можно сохранить, чтобы пользоваться ею вечером или при отключении сети.</p>
-      </div>
-      <div class="diagram-timeline" data-diagram-timeline>
-        <figure class="energy-diagram" data-diagram data-phase="${lastStage}">
-          <div class="diagram-top">
-            <span class="diagram-caption">${icon('zap', 15)} Путь энергии</span>
-            <span class="diagram-scroll-hint">${icon('down', 14)} Листайте, чтобы проследить</span>
+      <div id="system" class="diagram-timeline" data-diagram-timeline>
+        <div class="diagram-stage">
+          <div class="section-heading centered diagram-heading">
+            ${kicker('КАК ЭТО РАБОТАЕТ')}
+            <h2 id="system-title">От солнца до света в доме</h2>
+            <p>Днём панели вырабатывают электричество. Часть энергии можно сохранить, чтобы пользоваться ею вечером или при отключении сети.</p>
           </div>
-          <div class="diagram-circuit" aria-hidden="true">
-            <div class="diagram-line"><i></i><b></b></div>
-            ${stages.map(() => '<span class="circuit-point" data-reached><i></i></span>').join('')}
-          </div>
-          <ol class="diagram-flow">
-            ${stages.map(([key, label, title, description, photo, effect], index) => `<li class="diagram-node" data-progress="${index === lastStage ? 'active' : 'complete'}">
-              <button type="button" class="diagram-step" data-title="${escape(title)}" data-description="${escape(description)}" aria-pressed="${index === lastStage}" disabled>
-                <span class="diagram-device" aria-hidden="true"><img src="/assets/${photo}" alt="" loading="lazy" decoding="async">${effect}</span>
-                <span class="diagram-step-label">${icon(key, 21)}<span>${label}</span></span>
-              </button>
-            </li>`).join('')}
-          </ol>
-          <figcaption class="diagram-foot" aria-live="off" aria-atomic="true">
-            <span class="diagram-stage-count" aria-hidden="true" data-diagram-count>04 / 04</span>
-            <div><p class="diagram-title" data-diagram-status>${finalTitle}</p><p class="diagram-description" data-diagram-description>${finalDescription}</p></div>
-            <a class="diagram-skip" href="#equipment">К оборудованию ${icon('down', 15)}</a>
-          </figcaption>
-        </figure>
+          <figure class="energy-diagram" data-diagram data-phase="${lastStage}">
+            <div class="diagram-top">
+              <span class="diagram-caption">${icon('zap', 15)} Путь энергии</span>
+              <span class="diagram-scroll-hint">${icon('down', 14)} Листайте, чтобы проследить</span>
+            </div>
+            <div class="diagram-circuit" aria-hidden="true">
+              <div class="diagram-line"><i></i><b></b></div>
+              ${stages.map(() => '<span class="circuit-point" data-reached><i></i></span>').join('')}
+            </div>
+            <ol class="diagram-flow">
+              ${stages.map(([key, label, , , photo, effect], index) => `<li class="diagram-node" data-progress="${index === lastStage ? 'active' : 'complete'}">
+                <button type="button" class="diagram-step" aria-pressed="${index === lastStage}" disabled>
+                  <span class="diagram-device" aria-hidden="true"><img src="/assets/${photo}" alt="" loading="lazy" decoding="async">${effect}</span>
+                  <span class="diagram-step-label">${icon(key, 21)}<span>${label}</span></span>
+                </button>
+              </li>`).join('')}
+            </ol>
+            <figcaption class="diagram-foot">
+              <span class="diagram-stage-count" aria-hidden="true" data-diagram-count>04 / 04</span>
+              <div class="diagram-notes" aria-live="off" aria-atomic="true">
+                ${stages.map(([, , title, description], index) => `<div class="diagram-note"${index === lastStage ? ' data-current' : ' aria-hidden="true"'}>
+                  <p class="diagram-title">${title}</p><p class="diagram-description">${description}</p>
+                </div>`).join('')}
+              </div>
+              <a class="diagram-skip" href="#equipment">К оборудованию ${icon('down', 15)}</a>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>`;

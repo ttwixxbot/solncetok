@@ -17,8 +17,8 @@
   <link rel="icon" href="/solncetok/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/solncetok/assets/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/solncetok/assets/solar-scene-off.webp">
-  <link rel="stylesheet" href="/solncetok/styles.css?v=0f9309cd84">
-  <script type="module" src="/solncetok/app.js?v=12b4915819"></script>
+  <link rel="stylesheet" href="/solncetok/styles.css?v=3d2a44014d">
+  <script type="module" src="/solncetok/app.js?v=acdcad31d4"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">К содержанию</a>
@@ -56,52 +56,64 @@
       <div><span class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg></span><p><strong>Расчёт под ваш объект</strong><small>По мощности или списку приборов</small></p></div>
       <div><span class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7 3 3m-5 4 6 6 2-2-6-6M6 3l4 4-3 3-4-4V3Zm5 10 5-5a4 4 0 0 0 5-5l-3 2-2-2a4 4 0 0 0-5 5l-7 7a2 2 0 1 0 3 3l4-4"/></svg></span><p><strong>Монтаж и запуск</strong><small>Установим, подключим и настроим</small></p></div>
     </div>
-  </div><section id="system" class="section system-section">
+  </div><section class="section system-section" aria-labelledby="system-title">
     <div class="shell">
-      <div class="section-heading centered reveal">
-        <p class="kicker"><span></span>КАК ЭТО РАБОТАЕТ</p>
-        <h2>От солнца до света в доме</h2>
-        <p>Днём панели вырабатывают электричество. Часть энергии можно сохранить, чтобы пользоваться ею вечером или при отключении сети.</p>
-      </div>
-      <div class="diagram-timeline" data-diagram-timeline>
-        <figure class="energy-diagram" data-diagram data-phase="3">
-          <div class="diagram-top">
-            <span class="diagram-caption"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg> Путь энергии</span>
-            <span class="diagram-scroll-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg> Листайте, чтобы проследить</span>
+      <div id="system" class="diagram-timeline" data-diagram-timeline>
+        <div class="diagram-stage">
+          <div class="section-heading centered diagram-heading">
+            <p class="kicker"><span></span>КАК ЭТО РАБОТАЕТ</p>
+            <h2 id="system-title">От солнца до света в доме</h2>
+            <p>Днём панели вырабатывают электричество. Часть энергии можно сохранить, чтобы пользоваться ею вечером или при отключении сети.</p>
           </div>
-          <div class="diagram-circuit" aria-hidden="true">
-            <div class="diagram-line"><i></i><b></b></div>
-            <span class="circuit-point" data-reached><i></i></span><span class="circuit-point" data-reached><i></i></span><span class="circuit-point" data-reached><i></i></span><span class="circuit-point" data-reached><i></i></span>
-          </div>
-          <ol class="diagram-flow">
-            <li class="diagram-node" data-progress="complete">
-              <button type="button" class="diagram-step" data-title="Панели вырабатывают энергию" data-description="Днём солнечные модули преобразуют свет в электричество." aria-pressed="false" disabled>
-                <span class="diagram-device" aria-hidden="true"><img src="/solncetok/assets/panels.webp" alt="" loading="lazy" decoding="async"><span class="device-sunlight"></span></span>
-                <span class="diagram-step-label"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l3 13H3L6 4Zm-1.5 6.5h15M10 4l-1 13m5-13 1 13m-3 0v4m-4 0h8"/></svg><span>Панели</span></span>
-              </button>
-            </li><li class="diagram-node" data-progress="complete">
-              <button type="button" class="diagram-step" data-title="Инвертор преобразует ток" data-description="Питает бытовые приборы и направляет свободную энергию на заряд батареи." aria-pressed="false" disabled>
-                <span class="diagram-device" aria-hidden="true"><img src="/solncetok/assets/inverter.webp" alt="" loading="lazy" decoding="async"><span class="device-output">230 В</span></span>
-                <span class="diagram-step-label"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 12c2-5 3 5 5 0s3 5 5 0"/></svg><span>Инвертор</span></span>
-              </button>
-            </li><li class="diagram-node" data-progress="complete">
-              <button type="button" class="diagram-step" data-title="Аккумулятор накапливает заряд" data-description="Сохраняет запас энергии на вечер и на случай отключения сети." aria-pressed="false" disabled>
-                <span class="diagram-device" aria-hidden="true"><img src="/solncetok/assets/battery.webp" alt="" loading="lazy" decoding="async"><span class="device-charge"><span class="device-charge-meter"></span><span data-charge>100%</span></span></span>
-                <span class="diagram-step-label"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="17" height="12" rx="2"/><path d="M22 10v4m-16-2h3m-1.5-1.5v3M13 12h3"/></svg><span>Аккумулятор</span></span>
-              </button>
-            </li><li class="diagram-node" data-progress="active">
-              <button type="button" class="diagram-step" data-title="Энергия поступает в дом" data-description="Вечером аккумулятор через инвертор питает свет и подключённые приборы." aria-pressed="true" disabled>
-                <span class="diagram-device" aria-hidden="true"><img src="/solncetok/assets/solar-scene-on.webp" alt="" loading="lazy" decoding="async"><span class="device-light"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 4h4m-5-7c0-2-3-3-3-7a6 6 0 0 1 12 0c0 4-3 5-3 7H9Z"/></svg></span></span>
-                <span class="diagram-step-label"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8M5.5 9.5V21h13V9.5M10 21v-6h4v6"/></svg><span>Дом</span></span>
-              </button>
-            </li>
-          </ol>
-          <figcaption class="diagram-foot" aria-live="off" aria-atomic="true">
-            <span class="diagram-stage-count" aria-hidden="true" data-diagram-count>04 / 04</span>
-            <div><p class="diagram-title" data-diagram-status>Энергия поступает в дом</p><p class="diagram-description" data-diagram-description>Вечером аккумулятор через инвертор питает свет и подключённые приборы.</p></div>
-            <a class="diagram-skip" href="#equipment">К оборудованию <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
-          </figcaption>
-        </figure>
+          <figure class="energy-diagram" data-diagram data-phase="3">
+            <div class="diagram-top">
+              <span class="diagram-caption"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg> Путь энергии</span>
+              <span class="diagram-scroll-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg> Листайте, чтобы проследить</span>
+            </div>
+            <div class="diagram-circuit" aria-hidden="true">
+              <div class="diagram-line"><i></i><b></b></div>
+              <span class="circuit-point" data-reached><i></i></span><span class="circuit-point" data-reached><i></i></span><span class="circuit-point" data-reached><i></i></span><span class="circuit-point" data-reached><i></i></span>
+            </div>
+            <ol class="diagram-flow">
+              <li class="diagram-node" data-progress="complete">
+                <button type="button" class="diagram-step" aria-pressed="false" disabled>
+                  <span class="diagram-device" aria-hidden="true"><img src="/solncetok/assets/panels.webp" alt="" loading="lazy" decoding="async"><span class="device-sunlight"></span></span>
+                  <span class="diagram-step-label"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l3 13H3L6 4Zm-1.5 6.5h15M10 4l-1 13m5-13 1 13m-3 0v4m-4 0h8"/></svg><span>Панели</span></span>
+                </button>
+              </li><li class="diagram-node" data-progress="complete">
+                <button type="button" class="diagram-step" aria-pressed="false" disabled>
+                  <span class="diagram-device" aria-hidden="true"><img src="/solncetok/assets/inverter.webp" alt="" loading="lazy" decoding="async"><span class="device-output">230 В</span></span>
+                  <span class="diagram-step-label"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 12c2-5 3 5 5 0s3 5 5 0"/></svg><span>Инвертор</span></span>
+                </button>
+              </li><li class="diagram-node" data-progress="complete">
+                <button type="button" class="diagram-step" aria-pressed="false" disabled>
+                  <span class="diagram-device" aria-hidden="true"><img src="/solncetok/assets/battery.webp" alt="" loading="lazy" decoding="async"><span class="device-charge"><span class="device-charge-meter"></span><span data-charge>100%</span></span></span>
+                  <span class="diagram-step-label"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="17" height="12" rx="2"/><path d="M22 10v4m-16-2h3m-1.5-1.5v3M13 12h3"/></svg><span>Аккумулятор</span></span>
+                </button>
+              </li><li class="diagram-node" data-progress="active">
+                <button type="button" class="diagram-step" aria-pressed="true" disabled>
+                  <span class="diagram-device" aria-hidden="true"><img src="/solncetok/assets/solar-scene-on.webp" alt="" loading="lazy" decoding="async"><span class="device-light"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 4h4m-5-7c0-2-3-3-3-7a6 6 0 0 1 12 0c0 4-3 5-3 7H9Z"/></svg></span></span>
+                  <span class="diagram-step-label"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8M5.5 9.5V21h13V9.5M10 21v-6h4v6"/></svg><span>Дом</span></span>
+                </button>
+              </li>
+            </ol>
+            <figcaption class="diagram-foot">
+              <span class="diagram-stage-count" aria-hidden="true" data-diagram-count>04 / 04</span>
+              <div class="diagram-notes" aria-live="off" aria-atomic="true">
+                <div class="diagram-note" aria-hidden="true">
+                  <p class="diagram-title">Панели вырабатывают энергию</p><p class="diagram-description">Днём солнечные модули преобразуют свет в электричество.</p>
+                </div><div class="diagram-note" aria-hidden="true">
+                  <p class="diagram-title">Инвертор преобразует ток</p><p class="diagram-description">Питает бытовые приборы и направляет свободную энергию на заряд батареи.</p>
+                </div><div class="diagram-note" aria-hidden="true">
+                  <p class="diagram-title">Аккумулятор накапливает заряд</p><p class="diagram-description">Сохраняет запас энергии на вечер и на случай отключения сети.</p>
+                </div><div class="diagram-note" data-current>
+                  <p class="diagram-title">Энергия поступает в дом</p><p class="diagram-description">Вечером аккумулятор через инвертор питает свет и подключённые приборы.</p>
+                </div>
+              </div>
+              <a class="diagram-skip" href="#equipment">К оборудованию <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section><section id="equipment" class="section equipment-section">

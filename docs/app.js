@@ -87,10 +87,10 @@ if (hero && !reducedMotion.matches) {
 const diagram = document.querySelector('[data-diagram]');
 if (diagram) {
   const timeline = document.querySelector('[data-diagram-timeline]');
-  const caption = diagram.querySelector('.diagram-foot');
+  const stage = timeline.querySelector('.diagram-stage');
+  const captions = diagram.querySelector('.diagram-notes');
+  const notes = [...captions.querySelectorAll('.diagram-note')];
   const count = diagram.querySelector('[data-diagram-count]');
-  const status = diagram.querySelector('[data-diagram-status]');
-  const description = diagram.querySelector('[data-diagram-description]');
   const charge = diagram.querySelector('[data-charge]');
   const steps = [...diagram.querySelectorAll('.diagram-step')];
   const points = [...diagram.querySelectorAll('.circuit-point')];
@@ -112,6 +112,7 @@ if (diagram) {
     diagram.style.setProperty('--charge', battery);
     diagram.style.setProperty('--delivery', clamp((progress - finish) / (1 - finish)));
     diagram.style.setProperty('--reflection', clamp(progress / phaseLength));
+    diagram.toggleAttribute('data-complete', progress === 1);
     const percentage = Math.round(battery * 100) + '%';
     if (charge.textContent !== percentage) charge.textContent = percentage;
 
@@ -120,12 +121,14 @@ if (diagram) {
     previousStep = index;
     diagram.dataset.phase = index;
     count.textContent = '0' + (index + 1) + ' / 0' + steps.length;
-    status.textContent = steps[index].dataset.title;
-    description.textContent = steps[index].dataset.description;
     steps.forEach((step, position) => {
-      step.setAttribute('aria-pressed', String(position === index));
+      const current = position === index;
+      step.setAttribute('aria-pressed', String(current));
       step.parentElement.dataset.progress = position < index ? 'complete' : position === index ? 'active' : 'pending';
       points[position].toggleAttribute('data-reached', position <= index);
+      notes[position].toggleAttribute('data-current', current);
+      if (current) notes[position].removeAttribute('aria-hidden');
+      else notes[position].setAttribute('aria-hidden', 'true');
     });
   }
 
@@ -148,20 +151,17 @@ if (diagram) {
     if (!tracking) {
       timeline.removeAttribute('data-pinned');
       scrollRange = undefined;
-      caption.setAttribute('aria-live', 'polite');
+      captions.setAttribute('aria-live', 'polite');
       render(1);
       return;
     }
 
-    caption.setAttribute('aria-live', 'off');
-    const minTop = parseFloat(getComputedStyle(timeline).getPropertyValue('--pin-floor'));
-    const verticalSpace = innerHeight - diagram.offsetHeight - minTop;
-    const pinned = verticalSpace >= 10;
-    const pinTop = minTop + Math.max(0, Math.round(verticalSpace / 2));
-    timeline.style.setProperty('--pin-top', pinTop + 'px');
+    captions.setAttribute('aria-live', 'off');
+    const pinTop = parseFloat(getComputedStyle(timeline).getPropertyValue('--pin-top'));
+    const pinned = pinTop + stage.offsetHeight + 8 <= innerHeight;
     timeline.toggleAttribute('data-pinned', pinned);
     scrollRange = pinned
-      ? { start: pinTop, distance: timeline.offsetHeight - diagram.offsetHeight }
+      ? { start: pinTop, distance: timeline.offsetHeight - stage.offsetHeight }
       : { start: innerHeight * 0.74, distance: Math.max(130, innerHeight * 0.45) };
     queueScroll();
   }
@@ -182,7 +182,7 @@ if (diagram) {
   window.addEventListener('scroll', queueScroll, { passive: true });
   window.addEventListener('resize', measure, { passive: true });
   reducedMotion.addEventListener('change', measure);
-  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(diagram);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(stage);
   measure();
 }
 
