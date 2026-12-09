@@ -10,6 +10,9 @@ const paths = {
   pin: '<path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
   zap: '<path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/>',
   battery: '<rect x="2" y="6" width="17" height="12" rx="2"/><path d="M22 10v4m-16-2h3m-1.5-1.5v3M13 12h3"/>',
+  panel: '<path d="M6 4h12l3 13H3L6 4Zm-1.5 6.5h15M10 4l-1 13m5-13 1 13m-3 0v4m-4 0h8"/>',
+  inverter: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 12c2-5 3 5 5 0s3 5 5 0"/>',
+  house: '<path d="m3 11 9-8 9 8M5.5 9.5V21h13V9.5M10 21v-6h4v6"/>',
   shield: '<path d="M12 22c5-2 8-5 8-9V5l-8-3-8 3v8c0 4 3 7 8 9Z"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/>',
   tools: '<path d="m14 7 3 3m-5 4 6 6 2-2-6-6M6 3l4 4-3 3-4-4V3Zm5 10 5-5a4 4 0 0 0 5-5l-3 2-2-2a4 4 0 0 0-5 5l-7 7a2 2 0 1 0 3 3l4-4"/>',
   refresh: '<path d="M20 7v5h-5M4 17v-5h5m-4.5-3a8 8 0 0 1 13-4l2.5 3m-16 8 2.5 3a8 8 0 0 0 13-4"/>',
@@ -148,13 +151,15 @@ function hero() {
 }
 
 const stages = [
-  ['panel', 'Панели', 'Вырабатывают энергию', '<i class="panel-top"></i><i class="panel-stand"></i>'],
-  ['inverter', 'Инвертор', 'Управляет питанием', '<i class="inverter-case"><b></b><small></small></i>'],
-  ['battery', 'Аккумулятор', 'Хранит запас энергии', '<i class="battery-case"><b></b><b></b><b></b></i>'],
-  ['home', 'Дом', 'Приборы получают питание', '<i class="home-body"></i><i class="home-roof"></i><i class="home-door"></i><i class="home-window"></i>']
+  ['panel', 'Панели', 'Панели вырабатывают энергию', 'Днём солнечные модули преобразуют свет в электричество.'],
+  ['inverter', 'Инвертор', 'Инвертор управляет питанием', 'Преобразует ток для бытовых приборов и направляет свободную энергию на заряд батареи.'],
+  ['battery', 'Аккумулятор', 'Аккумулятор хранит энергию', 'Батарея сохраняет заряд для вечера и отключений сети.'],
+  ['house', 'Дом', 'В доме загорается свет', 'Вечером аккумулятор через инвертор питает свет и подключённые приборы.']
 ];
 
 function diagram() {
+  const lastStage = stages.length - 1;
+  const [, , finalTitle, finalDescription] = stages[lastStage];
   return `<section id="system" class="section system-section">
     <div class="shell">
       <div class="section-heading centered reveal">
@@ -162,16 +167,29 @@ function diagram() {
         <h2>От солнца до света в доме</h2>
         <p>Днём панели вырабатывают электричество. Часть энергии можно сохранить, чтобы пользоваться ею вечером или при отключении сети.</p>
       </div>
-      <figure class="energy-diagram reveal" data-diagram>
+      <figure class="energy-diagram reveal" data-diagram data-phase="${lastStage}">
         <div class="diagram-top">
-          <span class="diagram-caption"><i></i><span data-diagram-status>Путь энергии</span></span>
-          <button type="button" class="replay" data-replay>${icon('refresh', 16)} <span>Повторить анимацию</span></button>
+          <span class="diagram-caption">${icon('zap', 15)} Путь энергии</span>
+          <button type="button" class="replay" data-replay hidden>${icon('refresh', 16)} <span>Повторить анимацию</span></button>
+        </div>
+        <div class="diagram-scene">
+          <div class="scene-frame">
+            <img class="scene-photo" src="/assets/solar-scene-off.webp" width="1680" height="672" loading="lazy" decoding="async" alt="Частный дом из дерева и камня с солнечными панелями на крыше">
+            <img class="scene-photo scene-photo-lit" src="/assets/solar-scene-on.webp" width="1680" height="672" loading="lazy" decoding="async" alt="">
+            <span class="scene-panel-glow" aria-hidden="true"></span>
+          </div>
+          <div class="scene-copy" aria-live="polite" aria-atomic="true">
+            <p class="scene-stage-count" aria-hidden="true" data-diagram-count>04 / 04</p>
+            <p class="scene-title" data-diagram-status>${finalTitle}</p>
+            <p class="scene-description" data-diagram-description>${finalDescription}</p>
+          </div>
         </div>
         <ol class="diagram-flow">
-          ${stages.map(([key, title, caption, drawing], index) => `<li class="diagram-node stage-${index + 1}">
-            <div class="device-orbit" aria-hidden="true"><div class="device-art device-${key}">${drawing}</div></div>
-            <div class="node-copy"><h3>${title}</h3><p>${caption}</p></div>
-            ${index < stages.length - 1 ? '<span class="energy-link" aria-hidden="true"><i></i></span>' : ''}
+          ${stages.map(([key, label, title, description], index) => `<li class="diagram-node" data-progress="${index === lastStage ? 'active' : 'complete'}">
+            <button type="button" class="diagram-step" data-title="${escape(title)}" data-description="${escape(description)}" aria-pressed="${index === lastStage}" disabled>
+              <span class="diagram-step-icon">${icon(key, 22)}</span><span>${label}</span>
+            </button>
+            <span class="diagram-step-track" aria-hidden="true"></span>
           </li>`).join('')}
         </ol>
         <figcaption class="diagram-foot">${icon('zap', 16)} При работе от аккумулятора энергия поступает к приборам через инвертор.</figcaption>

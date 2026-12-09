@@ -63,28 +63,44 @@
         <h2>От солнца до света в доме</h2>
         <p>Днём панели вырабатывают электричество. Часть энергии можно сохранить, чтобы пользоваться ею вечером или при отключении сети.</p>
       </div>
-      <figure class="energy-diagram reveal" data-diagram>
+      <figure class="energy-diagram reveal" data-diagram data-phase="3">
         <div class="diagram-top">
-          <span class="diagram-caption"><i></i><span data-diagram-status>Путь энергии</span></span>
-          <button type="button" class="replay" data-replay><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5m-4.5-3a8 8 0 0 1 13-4l2.5 3m-16 8 2.5 3a8 8 0 0 0 13-4"/></svg> <span>Повторить анимацию</span></button>
+          <span class="diagram-caption"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg> Путь энергии</span>
+          <button type="button" class="replay" data-replay hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5m-4.5-3a8 8 0 0 1 13-4l2.5 3m-16 8 2.5 3a8 8 0 0 0 13-4"/></svg> <span>Повторить анимацию</span></button>
+        </div>
+        <div class="diagram-scene">
+          <div class="scene-frame">
+            <img class="scene-photo" src="/solncetok/assets/solar-scene-off.webp" width="1680" height="672" loading="lazy" decoding="async" alt="Частный дом из дерева и камня с солнечными панелями на крыше">
+            <img class="scene-photo scene-photo-lit" src="/solncetok/assets/solar-scene-on.webp" width="1680" height="672" loading="lazy" decoding="async" alt="">
+            <span class="scene-panel-glow" aria-hidden="true"></span>
+          </div>
+          <div class="scene-copy" aria-live="polite" aria-atomic="true">
+            <p class="scene-stage-count" aria-hidden="true" data-diagram-count>04 / 04</p>
+            <p class="scene-title" data-diagram-status>В доме загорается свет</p>
+            <p class="scene-description" data-diagram-description>Вечером аккумулятор через инвертор питает свет и подключённые приборы.</p>
+          </div>
         </div>
         <ol class="diagram-flow">
-          <li class="diagram-node stage-1">
-            <div class="device-orbit" aria-hidden="true"><div class="device-art device-panel"><i class="panel-top"></i><i class="panel-stand"></i></div></div>
-            <div class="node-copy"><h3>Панели</h3><p>Вырабатывают энергию</p></div>
-            <span class="energy-link" aria-hidden="true"><i></i></span>
-          </li><li class="diagram-node stage-2">
-            <div class="device-orbit" aria-hidden="true"><div class="device-art device-inverter"><i class="inverter-case"><b></b><small></small></i></div></div>
-            <div class="node-copy"><h3>Инвертор</h3><p>Управляет питанием</p></div>
-            <span class="energy-link" aria-hidden="true"><i></i></span>
-          </li><li class="diagram-node stage-3">
-            <div class="device-orbit" aria-hidden="true"><div class="device-art device-battery"><i class="battery-case"><b></b><b></b><b></b></i></div></div>
-            <div class="node-copy"><h3>Аккумулятор</h3><p>Хранит запас энергии</p></div>
-            <span class="energy-link" aria-hidden="true"><i></i></span>
-          </li><li class="diagram-node stage-4">
-            <div class="device-orbit" aria-hidden="true"><div class="device-art device-home"><i class="home-body"></i><i class="home-roof"></i><i class="home-door"></i><i class="home-window"></i></div></div>
-            <div class="node-copy"><h3>Дом</h3><p>Приборы получают питание</p></div>
-
+          <li class="diagram-node" data-progress="complete">
+            <button type="button" class="diagram-step" data-title="Панели вырабатывают энергию" data-description="Днём солнечные модули преобразуют свет в электричество." aria-pressed="false" disabled>
+              <span class="diagram-step-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l3 13H3L6 4Zm-1.5 6.5h15M10 4l-1 13m5-13 1 13m-3 0v4m-4 0h8"/></svg></span><span>Панели</span>
+            </button>
+            <span class="diagram-step-track" aria-hidden="true"></span>
+          </li><li class="diagram-node" data-progress="complete">
+            <button type="button" class="diagram-step" data-title="Инвертор управляет питанием" data-description="Преобразует ток для бытовых приборов и направляет свободную энергию на заряд батареи." aria-pressed="false" disabled>
+              <span class="diagram-step-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 12c2-5 3 5 5 0s3 5 5 0"/></svg></span><span>Инвертор</span>
+            </button>
+            <span class="diagram-step-track" aria-hidden="true"></span>
+          </li><li class="diagram-node" data-progress="complete">
+            <button type="button" class="diagram-step" data-title="Аккумулятор хранит энергию" data-description="Батарея сохраняет заряд для вечера и отключений сети." aria-pressed="false" disabled>
+              <span class="diagram-step-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="17" height="12" rx="2"/><path d="M22 10v4m-16-2h3m-1.5-1.5v3M13 12h3"/></svg></span><span>Аккумулятор</span>
+            </button>
+            <span class="diagram-step-track" aria-hidden="true"></span>
+          </li><li class="diagram-node" data-progress="active">
+            <button type="button" class="diagram-step" data-title="В доме загорается свет" data-description="Вечером аккумулятор через инвертор питает свет и подключённые приборы." aria-pressed="true" disabled>
+              <span class="diagram-step-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8M5.5 9.5V21h13V9.5M10 21v-6h4v6"/></svg></span><span>Дом</span>
+            </button>
+            <span class="diagram-step-track" aria-hidden="true"></span>
           </li>
         </ol>
         <figcaption class="diagram-foot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg> При работе от аккумулятора энергия поступает к приборам через инвертор.</figcaption>

@@ -62,42 +62,73 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 
 const diagram = document.querySelector('[data-diagram]');
 if (diagram) {
+  const replay = diagram.querySelector('[data-replay]');
+  const scene = diagram.querySelector('.scene-copy');
+  const count = diagram.querySelector('[data-diagram-count]');
   const status = diagram.querySelector('[data-diagram-status]');
-  const phases = [
-    [0, 'Панели вырабатывают энергию'],
-    [880, 'Инвертор управляет питанием'],
-    [1630, 'Аккумулятор хранит энергию'],
-    [2550, 'В доме загорается свет']
-  ];
-  let timers = [];
-  let frame = 0;
+  const description = diagram.querySelector('[data-diagram-description]');
+  const steps = [...diagram.querySelectorAll('.diagram-step')];
+  const lastStep = steps.length - 1;
+  const delays = [1300, 1450, 1550];
+  let timer;
+  let observer;
 
-  function animate() {
-    timers.forEach(clearTimeout);
-    cancelAnimationFrame(frame);
-    diagram.classList.remove('energized');
-    if (reducedMotion.matches) {
-      status.textContent = 'Путь энергии';
-      return;
-    }
-    frame = requestAnimationFrame(() => {
-      frame = requestAnimationFrame(() => {
-        diagram.classList.add('energized');
-        timers = phases.map(([delay, label]) => setTimeout(() => { status.textContent = label; }, delay));
-      });
+  function showStep(index) {
+    diagram.dataset.phase = index;
+    count.textContent = `0${index + 1} / 0${steps.length}`;
+    status.textContent = steps[index].dataset.title;
+    description.textContent = steps[index].dataset.description;
+    steps.forEach((step, position) => {
+      step.setAttribute('aria-pressed', String(position === index));
+      step.parentElement.dataset.progress = position < index ? 'complete' : position === index ? 'active' : 'pending';
     });
   }
 
-  diagram.querySelector('[data-replay]').addEventListener('click', animate);
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      animate();
-    }, { threshold: 0.35 });
-    observer.observe(diagram);
-  } else {
-    animate();
+  function stop() {
+    clearTimeout(timer);
+    observer?.disconnect();
+    observer = undefined;
+    delete diagram.dataset.playing;
+    scene.setAttribute('aria-live', 'polite');
+  }
+
+  function advance(index) {
+    showStep(index);
+    if (index < lastStep) timer = setTimeout(() => advance(index + 1), delays[index]);
+    else stop();
+  }
+
+  function play() {
+    stop();
+    if (reducedMotion.matches) return;
+    scene.setAttribute('aria-live', 'off');
+    diagram.dataset.playing = '';
+    advance(0);
+  }
+
+  steps.forEach((step, index) => {
+    step.disabled = false;
+    step.addEventListener('click', () => {
+      stop();
+      showStep(index);
+    });
+  });
+  replay.hidden = false;
+  replay.addEventListener('click', play);
+  reducedMotion.addEventListener('change', (event) => {
+    if (event.matches && 'playing' in diagram.dataset) {
+      stop();
+      showStep(lastStep);
+    }
+  });
+
+  if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+    showStep(0);
+    observer = new IntersectionObserver(([entry]) => {
+      if (!observer || !entry.isIntersecting) return;
+      play();
+    }, { threshold: 0.45 });
+    observer.observe(diagram.querySelector('.scene-frame'));
   }
 }
 
